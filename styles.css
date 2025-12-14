@@ -1,0 +1,233 @@
+:root{
+  --orange: #ff8a3d;
+  --orange-soft: #ffb36b;
+  --cream: #fff4e6;
+  --coffee: #3b2a23;
+  --white: #ffffff;
+  --shadow: 0 18px 45px rgba(0,0,0,.14);
+  --radius: 22px;
+}
+
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-size: 17px;
+  font-family: "Dancing Script", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--coffee);
+  background:
+    radial-gradient(1000px 600px at 10% 0%, rgba(255,138,61,.35), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, rgba(255,179,107,.30), transparent 55%),
+    linear-gradient(135deg, var(--orange) 0%, var(--cream) 65%);
+  overflow:hidden;
+}
+
+.soft-line{
+  font-family: inherit;
+  font-size: 14px;
+  opacity: .86;
+  margin: 8px auto 14px;
+}
+
+
+.accent{
+  font-family: "Dancing Script";
+  font-weight: 700;
+  font-size: 1.18em;     /* hace que el acento se vea intencional */
+  line-height: 1;        /* evita que se desalineen alturas */
+  display: inline-block; /* evita glitches de baseline */
+  transform: translateY(2px); /* baja un pelín para que armonice */
+  color: var(--orange);
+  text-shadow: 0 8px 22px rgba(255,138,61,.22);
+}
+
+
+.screen{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding: 22px;
+  position:relative;
+}
+
+.card{
+  width:min(520px, 100%);
+  background: rgba(255,255,255,.86);
+  border: 1px solid rgba(255,138,61,.25);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 22px;
+  text-align:center;
+  backdrop-filter: blur(10px);
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,138,61,.12);
+  border: 1px solid rgba(255,138,61,.18);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.title{
+  margin: 0 0 10px;
+  font-size: 46px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.subtitle{
+  margin: 0 auto 18px;
+  max-width: 46ch;
+  font-size: 20px;
+  line-height: 1.45;
+  opacity:.92;
+}
+
+.btn-primary{
+  width: 100%;
+  border: none;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-soft) 100%);
+  box-shadow: 0 14px 28px rgba(255,138,61,.35);
+  cursor:pointer;
+  transition: transform .12s ease, filter .12s ease;
+}
+
+.btn-primary:active{ transform: scale(.98); }
+.btn-primary:hover{ filter: brightness(1.02); }
+
+.signature{
+  margin: 16px 0 0;
+  font-style: italic;
+  font-size: 18px;              /* un poco más chica que 20 */
+  font-weight: 500;             /* ni delgada ni gruesa */
+  letter-spacing: 0.02em;       /* ayuda a que se lea mejor */
+  opacity: 0.75;                /* más suave, no roba foco */
+  color: var(--coffee);         /* consistente con el resto */
+  text-align: center;
+}
+
+
+/* floating hearts + coffee dots */
+.floaters{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.floater{
+  position:absolute;
+  font-size: 18px;
+  opacity: .18;
+  animation: rise linear infinite;
+  transform: translateY(110vh);
+  filter: blur(.2px);
+}
+
+@keyframes rise{
+  from{ transform: translateY(110vh) translateX(0); }
+  to{ transform: translateY(-20vh) translateX(30px); }
+}
+
+
+/* --- Pompompurin abrazando el botón (index) --- */
+.hug-zone{
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 220px;         /* espacio fijo para controlar abrazo */
+  margin: 14px auto 0;
+}
+
+/* Botón anclado, no “flotando” */
+.hug-zone .btn-primary{
+  position: absolute;
+  top: 125px;                 /* ligeramente más abajo, mejor “agarre” */
+  left: 50%;
+  transform: translateX(-50%) rotate(-18deg) scale(0.60);
+  width: min(260px, 82%);    /* más angosto */
+  padding: 10px 14px;        /* más bajito */
+  font-size: 15px;           /* reduce texto */
+  border-radius: 18px;
+  z-index: 2;
+}
+
+
+/* Pompompurin anclado al fondo del hug-zone */
+.pompom-hug{
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(260px, 60vw, 360px);
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 18px 20px rgba(0,0,0,.12));
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ------------------------------------------------------------------------------------------------------------------------------ */
+/* --- HOME: contador + menú --- */
+.counter{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px auto 8px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.counter-box{
+  border-radius: 18px;
+  padding: 14px 10px;
+  background: rgba(255,138,61,.10);
+  border: 1px solid rgba(255,138,61,.18);
+  text-align: center;
+}
+
+.counter-num{
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.counter-label{
+  font-size: 14px;
+  opacity: .8;
+  margin-top: 2px;
+}
+
+.menu{
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.menu-btn{
+  display: block;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(255,138,61,.18);
+  color: var(--coffee);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+.menu-btn:active{
+  transform: scale(.99);
+}
